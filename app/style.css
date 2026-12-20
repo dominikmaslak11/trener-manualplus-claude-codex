@@ -34,7 +34,7 @@ button{font:inherit;color:inherit;border:0;padding:0;background:none}
 #soft{display:grid;grid-template-columns:repeat(8,1fr);height:60px;border-top:2px solid #666;background:#808080;gap:2px;padding:2px}
 #soft button{background:#c0c0c0;border:2px solid;border-color:#eee #555 #555 #eee;font-size:12px;line-height:14px;font-weight:700;white-space:pre-line}
 #soft .on{background:#0ff;border-color:#555 #eee #eee #555}#soft .dis{color:#8c8c8c;text-shadow:1px 1px #e8e8e8}#soft svg{height:34px;width:56px}#soft button:not(.dis):active{background:#ff0}
-#pop{position:absolute;left:0;top:0;right:0;bottom:60px;display:none;background:#0005}
+#pop{position:absolute;z-index:9;left:0;top:0;right:0;bottom:60px;display:none;background:#0005}
 .win{position:absolute;left:50px;right:50px;top:60px;background:#c0c0c0;border:3px outset #ddd}.win h4{margin:0;background:#e00;color:#fff;text-align:center;padding:3px}.win.g h4{background:#000090}.win p{padding:8px 16px;font-size:14px;line-height:19px;margin:0;white-space:pre-line}.win .ok{display:block;margin:6px auto 10px;padding:6px 26px;border:2px outset #fff;font-weight:700}
 .kb{display:flex;justify-content:center;gap:3px;margin:3px}.kb button{min-width:45px;height:36px;border:2px outset #eee;background:#d0d0d0;font-size:16px;font-weight:700}.kb button:active{background:#ff0}
 .kin{margin:7px;padding:5px;background:#fff;border:2px inset #888;font-size:16px;min-height:32px}

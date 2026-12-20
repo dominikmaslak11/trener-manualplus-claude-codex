@@ -9,6 +9,11 @@ Działa bez internetu. To pomoc do nauki, a nie oprogramowanie Heidenhain.
   F1–F8 = softkeys, cyfry, strzałki, Enter = ENT, PgUp/PgDn = STRONA, Esc = MENU (620: ESC), Tab = TRYB.
 - **Wybór tokarki:** przy pierwszym uruchomieniu, potem Nauka → Tokarka albo Organizacja → 1. Każda tokarka ma osobne programy, narzędzia i postępy.
 
+## Komputer z Linuksem (katalog linux/)
+
+Potrzebne: XFCE, LightDM, Chromium, Python 3 i sudo bez hasła na `systemctl poweroff`. `linux/instaluj.sh` ustawia autologowanie i symulator w autostarcie.
+Softkey „Wyłączyć” / „OFF” wyłącza wtedy komputer. Alt+F4 zamyka tylko symulator. Autologowanie cofa usunięcie `/etc/lightdm/lightdm.conf.d/50-trener-autologin.conf`.
+
 ## Co jest w środku
 - Sterowanie: Nauczenie, cykle, edytor ICP, narzędzia i pomiar, strefa ochronna, grafika, przebieg programu, DIN.
 - **Widok detalu z boku albo w 3D** (przycisk 2D/3D, na obu tokarkach): bryła z wyciętą ćwiartką. Po powiększeniu obraca się palcem. Średnicę mierzy się w widoku 2D.
