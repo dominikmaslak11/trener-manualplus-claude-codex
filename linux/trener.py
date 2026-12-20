@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
-"""Trener MANUALplus na komputerze z Linuksem: pełny ekran, a "Wyłączyć" w symulatorze wyłącza komputer.
-Alt+F4 zamyka symulator i odsłania pulpit.
+"""Symulatory tokarki na komputerze z Linuksem: pełny ekran, na starcie wybór symulatora.
 
-Serwer słucha tylko na 127.0.0.1. Wyłączenie wymaga jednorazowego klucza, który zna tylko okno symulatora.
+Zamknięcie symulatora (Alt+F4) wraca do wyboru, "Pulpit" kończy program, "Wyłączyć" wyłącza komputer.
+Drugi symulator to polecenie trener4110 (pakiet Codexa); gdy go nie ma, jego kafelek jest nieaktywny.
+Serwer słucha tylko na 127.0.0.1. Polecenia wymagają jednorazowego klucza, który zna tylko okno symulatora.
 Test bez wyłączania: TRENER_PROBA=1 ./trener.py
 """
-import functools, hmac, http.server, os, pathlib, secrets, shutil, subprocess, sys, threading
+import functools, hmac, http.server, json, os, pathlib, queue, secrets, shutil, subprocess, sys, threading, time
 
 PORT = 8750
-APP = pathlib.Path(__file__).resolve().parent.parent / 'app'
+TU = pathlib.Path(__file__).resolve().parent
+APP = TU.parent / 'app'
 PROFIL = pathlib.Path.home() / '.local/share/trener-manualplus/przegladarka'
 KLUCZ, HOST = secrets.token_hex(16), f'127.0.0.1:{PORT}'
-wylacz = threading.Event()
+DRUGI = 'trener4110'
+polecenia = queue.Queue()
 
 
 class Serwer(http.server.SimpleHTTPRequestHandler):
@@ -21,18 +24,31 @@ class Serwer(http.server.SimpleHTTPRequestHandler):
         self.send_error(403)
         return False
 
+    def dane(self, tresc, typ):
+        self.send_response(200)
+        self.send_header('Content-Type', typ)
+        self.send_header('Content-Length', str(len(tresc)))
+        self.end_headers()
+        self.wfile.write(tresc)
+
     def do_GET(self):
-        if self.moj():
+        if not self.moj():
+            return
+        if self.path == '/wybor':
+            self.dane((TU / 'wybor.html').read_bytes(), 'text/html; charset=utf-8')
+        elif self.path == '/stan':
+            self.dane(json.dumps({'codex': bool(shutil.which(DRUGI))}).encode(), 'application/json')
+        else:
             super().do_GET()
 
     def do_POST(self):
         if not self.moj():
             return
-        if self.path != '/wylacz' or not hmac.compare_digest(self.headers.get('X-Klucz', ''), KLUCZ):
+        if self.path not in ('/wylacz', '/claude', '/codex', '/pulpit') or not hmac.compare_digest(self.headers.get('X-Klucz', ''), KLUCZ):
             return self.send_error(403)
         self.send_response(204)
         self.end_headers()
-        wylacz.set()
+        polecenia.put(self.path[1:])
 
     def end_headers(self):
         self.send_header('Cache-Control', 'no-cache')
@@ -40,6 +56,52 @@ class Serwer(http.server.SimpleHTTPRequestHandler):
 
     def log_message(self, *a):
         pass
+
+
+def zamknij(p):
+    """Zwykłe zamknięcie: przeglądarka zdąży zapisać programy i postępy."""
+    if p.poll() is None:
+        p.terminate()
+        try:
+            p.wait(15)
+        except subprocess.TimeoutExpired:
+            p.kill()
+            p.wait()
+
+
+def okno(chrom, dodatek=''):
+    """Pokazuje wybór, a po nim symulator Claude'a w tym samym oknie. Zwraca: wybor, codex, pulpit albo wylacz."""
+    while not polecenia.empty():
+        polecenia.get()
+    p = subprocess.Popen([chrom, f'--user-data-dir={PROFIL}', f'--app=http://{HOST}/wybor#klucz={KLUCZ}{dodatek}', '--kiosk', '--no-first-run', '--no-default-browser-check',
+                          '--password-store=basic', '--disable-session-crashed-bubble', '--hide-crash-restore-bubble', *sys.argv[1:]])
+    w_symulatorze, start = False, time.monotonic()
+    while True:
+        try:
+            co = polecenia.get(timeout=.3)
+        except queue.Empty:
+            if p.poll() is None:
+                continue
+            return 'wybor' if w_symulatorze and time.monotonic() - start > 3 else 'pulpit'
+        if co == 'claude':
+            w_symulatorze = True
+        elif co == 'codex':
+            return drugi(p)
+        else:
+            zamknij(p)
+            return co
+
+
+def drugi(p):
+    """Uruchamia trener Codexa i czeka, aż zostanie zamknięty."""
+    start, polecenie = time.monotonic(), shutil.which(DRUGI)
+    if not polecenie:
+        zamknij(p)
+        return 'blad'
+    q = subprocess.Popen([polecenie])
+    time.sleep(1.5)  # nowe okno zdąży się pokazać, zanim zniknie ekran wyboru
+    zamknij(p)
+    return 'blad' if q.wait() and time.monotonic() - start < 10 else 'wybor'
 
 
 def main():
@@ -50,18 +112,11 @@ def main():
         sys.exit('Symulator już działa.')
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     PROFIL.mkdir(parents=True, exist_ok=True)
-    p = subprocess.Popen([chrom, f'--user-data-dir={PROFIL}', f'--app=http://{HOST}/index.html#klucz={KLUCZ}', '--kiosk', '--no-first-run',
-                          '--no-default-browser-check', '--password-store=basic', '--disable-session-crashed-bubble', '--hide-crash-restore-bubble', *sys.argv[1:]])
-    while p.poll() is None and not wylacz.wait(.5):
-        pass
-    if not wylacz.is_set():
+    co = 'wybor'
+    while co in ('wybor', 'blad'):
+        co = okno(chrom, '&blad=1' if co == 'blad' else '')
+    if co != 'wylacz':
         return
-    if p.poll() is None:  # zwykłe zamknięcie: przeglądarka zdąży zapisać programy i postępy
-        p.terminate()
-        try:
-            p.wait(15)
-        except subprocess.TimeoutExpired:
-            p.kill()
     if os.environ.get('TRENER_PROBA'):
         return print('PROBA: tu komputer by się wyłączył')
     os.sync()

@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><title>Wybór symulatora</title><style>
+*{box-sizing:border-box}body{margin:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3.5vh;background:#1e242a;color:#e9eff3;font-family:"Noto Sans","DejaVu Sans",sans-serif}
+h1{margin:0;font-size:38px}#k{display:flex;gap:32px}button{font:inherit;color:inherit;cursor:pointer;border:3px solid #47535e;border-radius:16px;background:#2d363f}
+button:hover,button:focus{outline:0;border-color:#ffb020}#k button{width:min(40vw,480px);height:300px;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+#k svg{width:96px;height:96px}#k b{font-size:30px}#k span{font-size:19px;color:#b9c5ce;line-height:1.4}button:disabled{opacity:.45;cursor:default;border-style:dashed}button:disabled:hover{border-color:#47535e}
+#d{display:flex;gap:20px}#d button{padding:14px 30px;font-size:20px}#off{background:#8f2323}#m{min-height:28px;font-size:20px;color:#ffb020}p{margin:0;font-size:17px;color:#9fadb8}</style></head><body>
+<h1>Który symulator uruchomić?</h1><div id="k">
+<button id="claude"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#2d6ca8"/><path d="M8 14h8v36H8z" fill="#39434c"/><path d="M16 18h16v6h10v5h10v6H42v5H32v6H16z" fill="#dfe6eb"/><path d="M42 40l6-1 2 5 6 14h-9z" fill="#e8b93a"/></svg><b>1. Trener Claude’a</b><span>Tokarki 4110 i 620, widok 3D</span></button>
+<button id="codex"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#2f7d5b"/><path d="M8 14h8v36H8z" fill="#39434c"/><path d="M16 20h12v4h12v5h14v6H40v5H28v4H16z" fill="#dfe6eb"/><path d="M28 44l6-1 2 5 5 12h-9z" fill="#e8b93a"/></svg><b>2. Trener Codexa</b><span id="ci">Sprawdzam…</span></button></div>
+<div id="m"></div><div id="d"><button id="pulpit">Pulpit</button><button id="off">Wyłącz komputer</button></div><p>Klawisze 1 i 2 wybierają symulator. Alt+F4 w symulatorze wraca do tego ekranu.</p>
+<script>
+const K = /klucz=([0-9a-f]{32})/.exec(location.hash)?.[1] || '', $ = i => document.getElementById(i), msg = t => { $('m').textContent = t; };
+const send = (p, t) => { msg(t); return fetch('/' + p, { method: 'POST', headers: { 'X-Klucz': K } }).then(r => { if (!r.ok) throw Error(r.status); return true; }).catch(() => { msg('Nie udało się. Spróbuj jeszcze raz.'); return false; }); };
+let pyta = 0; const reset = () => { clearTimeout(pyta); pyta = 0; $('off').textContent = 'Wyłącz komputer'; };
+$('claude').onclick = async () => { if (await send('claude', 'Uruchamiam…')) location.replace('/index.html#klucz=' + K); };
+$('codex').onclick = () => send('codex', 'Uruchamiam…');
+$('pulpit').onclick = () => send('pulpit', 'Zamykam…');
+$('off').onclick = () => { if (pyta) { reset(); send('wylacz', 'Wyłączam komputer…'); } else { $('off').textContent = 'Na pewno? Naciśnij jeszcze raz'; pyta = setTimeout(reset, 5000); } };
+addEventListener('keydown', e => { const b = { 1: 'claude', 2: 'codex' }[e.key]; if (b && !e.repeat) $(b).click(); else if (e.key === 'ArrowRight' && !$('codex').disabled) $('codex').focus(); else if (e.key === 'ArrowLeft') $('claude').focus(); });
+fetch('/stan').then(r => r.json()).then(s => { $('codex').disabled = !s.codex; $('ci').textContent = s.codex ? 'Druga, niezależna wersja' : 'Jeszcze nie zainstalowany'; });
+if (/blad=1/.test(location.hash)) msg('Trener Codexa zamknął się z błędem.'); $('claude').focus();
+</script></body></html>

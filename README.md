@@ -12,7 +12,8 @@ Działa bez internetu. To pomoc do nauki, a nie oprogramowanie Heidenhain.
 ## Komputer z Linuksem (katalog linux/)
 
 Potrzebne: XFCE, LightDM, Chromium, Python 3 i sudo bez hasła na `systemctl poweroff`. `linux/instaluj.sh` ustawia autologowanie i symulator w autostarcie.
-Softkey „Wyłączyć” / „OFF” wyłącza wtedy komputer. Alt+F4 zamyka tylko symulator. Autologowanie cofa usunięcie `/etc/lightdm/lightdm.conf.d/50-trener-autologin.conf`.
+Na starcie pojawia się wybór symulatora: ten albo drugi, dostępny jako polecenie `trener4110` (bez niego kafelek jest nieaktywny).
+Softkey „Wyłączyć” / „OFF” wyłącza wtedy komputer. Alt+F4 w symulatorze wraca do wyboru, a „Pulpit” zamyka program. Autologowanie cofa usunięcie `/etc/lightdm/lightdm.conf.d/50-trener-autologin.conf`.
 
 ## Co jest w środku
 - Sterowanie: Nauczenie, cykle, edytor ICP, narzędzia i pomiar, strefa ochronna, grafika, przebieg programu, DIN.
