@@ -1,15 +1,26 @@
 package pl.symulator.mp4110;
 
 import android.app.Activity;
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
 import android.webkit.WebView;
 
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
+
 public class MainActivity extends Activity {
+    private static final int OTWORZ = 1, ZAPISZ = 2;
     private WebView web;
+    private ValueCallback<Uri[]> wybor;
+    private String doZapisu;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -23,9 +34,46 @@ public class MainActivity extends Activity {
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
         web.addJavascriptInterface(new Object() {
             @JavascriptInterface public void exit() { runOnUiThread(MainActivity.this::finish); }
+            @JavascriptInterface public void save(String name, String text) { runOnUiThread(() -> zapisz(name, text)); }
         }, "Android");
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
+                if (wybor != null) wybor.onReceiveValue(null);
+                wybor = cb;
+                return start(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), OTWORZ);
+            }
+        });
         setContentView(web);
         web.loadUrl("file:///android_asset/index.html");
+    }
+
+    /** Systemowe okno wyboru miejsca (także pendrive); bez uprawnień do pamięci. */
+    private void zapisz(String name, String text) {
+        doZapisu = text;
+        start(new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/json").putExtra(Intent.EXTRA_TITLE, name), ZAPISZ);
+    }
+
+    private boolean start(Intent i, int kod) {
+        try { startActivityForResult(i, kod); return true; }
+        catch (ActivityNotFoundException e) { if (kod == ZAPISZ) zapisano(false); else wybor = null; return false; }
+    }
+
+    private void zapisano(boolean ok) { web.evaluateJavascript("IO.saved(" + ok + ")", null); }
+
+    @Override protected void onActivityResult(int kod, int wynik, Intent d) {
+        super.onActivityResult(kod, wynik, d);
+        Uri u = wynik == RESULT_OK && d != null ? d.getData() : null;
+        if (kod == OTWORZ && wybor != null) {
+            wybor.onReceiveValue(u == null ? null : new Uri[]{u});
+            wybor = null;
+        } else if (kod == ZAPISZ && u != null && doZapisu != null) {
+            try (OutputStream o = getContentResolver().openOutputStream(u, "wt")) {
+                o.write(doZapisu.getBytes(StandardCharsets.UTF_8));
+                o.flush();
+                zapisano(true);
+            } catch (Exception e) { zapisano(false); }
+        }
+        if (kod == ZAPISZ) doZapisu = null;
     }
 
     @Override public void onWindowFocusChanged(boolean f) {

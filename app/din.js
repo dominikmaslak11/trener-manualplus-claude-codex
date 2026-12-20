@@ -100,7 +100,7 @@ DIN.compile = function (text, db, tcp) {
       if ([810, 820, 860, 890, 31].includes(cyc)) {
         const k = sub(l, i); i = Math.max(i, k.i ?? i); if (k.err) { E(k.ln ?? l.ln, k.err); continue; }
         const st = { X: pos.x, Z: pos.z, P: p.P || (cyc === 860 ? undefined : 2) }, I = (p.I || 0) + ov.X, K = (p.K || 0) + ov.Z; ov = { X: 0, Z: 0 };
-        if (cyc === 31) { if (tool.typ !== 'gwint') { E(l.ln, 'G31 wymaga noża do gwintów'); continue; } const f = p.F; if (!(f > 0)) { E(l.ln, 'G31: podaj skok F'); continue; } const a = k.poly[0], b = k.poly[k.poly.length - 1]; m = CC.thread({ X: 2 * a.r, Z: a.z + (p.B ?? 2 * f), Z2: b.z, F1: f, U: p.U, I: p.I, IC: p.IC, int: s < 0 }); m = [{ t: 0, ...pos }, ...m, { t: 0, ...pos }]; }
+        if (cyc === 31) { if (tool.typ !== 'gwint') { E(l.ln, 'G31 wymaga noża do gwintów'); continue; } const f = p.F; if (!(f > 0)) { E(l.ln, 'G31: podaj skok F'); continue; } const a = k.poly[0], b = k.poly[k.poly.length - 1]; const zb = a.z + (p.B ?? 2 * f), tg = (b.r - a.r) / (a.z - b.z || 1); m = CC.thread({ X: 2 * (a.r - tg * (zb - a.z)), X2: 2 * b.r, Z: zb, Z2: b.z, F1: f, U: p.U, I: p.I, IC: p.IC, int: s < 0 }); m = [{ t: 0, ...pos }, ...m, { t: 0, ...pos }]; }
         else {
           if (tool.typ !== (cyc === 860 ? 'rowek' : 'tok')) { E(l.ln, 'G' + cyc + ': T' + T + ' to niewłaściwy typ narzędzia'); continue; }
           if (s * st.X / 2 < Math.max(...k.poly.map(q => s * q.r)) - .01) warn.push({ ln: l.ln, m: 'Punkt startu X leży wewnątrz konturu' });
@@ -136,6 +136,8 @@ DIN.fromCycles = function (prog, db) {
     if (c.type === 'tcp') { N('G14 Q' + (p.Q || 0)); continue; }
     if (p.T && p.T != T) { T = p.T; } if (c.type === 'mfun') { N('M' + p.M); continue; }
     N(`T${p.T}${num(p.F) ? ' G95 F' + p.F : ''}${num(p.S) ? (c.rpm ? ' G97 S' : ' G96 S') + p.S : ''} M3`); N(`G0 X${/^(drill|deep)$/.test(c.type) ? 0 : p.X} Z${p.Z}`);
+    if (c.mv) { let f = p.F; for (const m of c.mv) { const w = m.t && (m.f || p.F) !== f ? ' F' + (f = m.f || p.F) : ''; N(`G${m.t ? 1 : 0} X${n4(m.x)} Z${n4(m.z)}${w}`); } continue; }
+    if (c.type === 'cone') { N(`G31 F${p.F1} B0${num(p.U) ? ' U' + p.U : ''}${num(p.I) ? ' I' + p.I : ''}${num(p.IC) ? ' IC' + p.IC : ''}`); N(`G0 X${n4(p.X1)} Z${n4(p.Z1)}`); N(`G1 X${n4(p.X2)} Z${n4(p.Z2)}`); N('G80'); continue; }
     const k = /^(icp|cut|rec)/.test(c.type) ? C.contourOf(c, db) : null; if (k && k.err) { o.push('[' + k.err + ']'); continue; }
     if (k) { const g = /icpR|rec/.test(c.type) ? 'G860 Q' + (c.fin ? 2 : 1) : c.fin ? 'G890' : /X$/.test(c.type) ? 'G820' : 'G810'; N(g + (c.fin ? '' : (num(p.P) ? ' P' + p.P : '') + (num(p.I) ? ' I' + p.I : '') + (num(p.K) ? ' K' + p.K : ''))); DIN.contourLines(k.segs).forEach(N); N('G80'); }
     else if (c.type === 'thr') { N(`G31 F${p.F1}${num(p.U) ? ' U' + p.U : ''}${num(p.I) ? ' I' + p.I : ''}`); N(`G0 X${p.X} Z0`); N(`G1 Z${p.Z2}`); N('G80'); }

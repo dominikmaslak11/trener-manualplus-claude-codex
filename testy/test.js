@@ -1,4 +1,4 @@
-const path='../app/'; global.G=require(path+'geom.js'); global.C=require(path+'cam.js'); global.DATA=require(path+'data.js');
+const path='../app/'; global.FLIP=false; global.G=require(path+'geom.js'); global.C=require(path+'cam.js'); global.DATA=require(path+'data.js');
 let fails=0; const ok=(c,m)=>{ if(!c) fails++; console.log((c?'ok   ':'BŁĄD ')+m); }, near=(a,b,t=.02)=>Math.abs(a-b)<=t;
 const db={tools:DATA.tools(),contours:DATA.contours()}; db.contours[921]={name:'M wyk',els:G.reverse(db.contours[902].els)||[]};
 for(const n of [901,902,903,921]){ const r=G.resolve(db.contours[n].els); ok(!r.err&&!r.pend&&!r.need,'kontur '+n+' '+(r.err||'')+(r.need?'need':''));

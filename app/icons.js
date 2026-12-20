@@ -7,7 +7,9 @@ const ttool = (x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})">
 const W = d => `<path d="${d}" fill="${DK}" stroke="#333"/>`, Y = d => `<path d="${d}" fill="${YE}" stroke="#000"/>`, K = (d, w = 1.3) => `<path d="${d}" fill="none" stroke="#000" stroke-width="${w}"/>`;
 const ax = `<path d="M2 8H66" stroke="#000" stroke-dasharray="8 2 2 2" fill="none"/>`;
 const arr = (x, y, a, L = 20) => `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M${-L} 0H${L - 7}" stroke="#000" stroke-width="1.6"/><path d="M${L} 0L${L - 9} -3.5V3.5Z"/></g>`;
+const strz = d => `<path d="M10 30V54H58V30" fill="none" stroke="#111" stroke-width="4"/><path d="${d}" fill="#ffee58" stroke="#111" stroke-width="1.5"/>`;
 const ICO = {
+  out: strz('M34 4L50 22H40V44H28V22H18Z'), in: strz('M34 46L50 28H40V6H28V28H18Z'),
   setup: W('M14 14H46V38H14Z') + W('M8 8H14V44H8Z') + `<circle cx="46" cy="26" r="5" fill="${YE}" stroke="#000"/>` + K('M46 18V34M38 26H54') + tool(50, 34, .9),
   blank: W('M8 6H14V56H8Z') + W('M14 18H54V44H14Z') + K('M4 31H62'), tsf: `<text x="6" y="26" font-size="20" font-weight="700">S  F</text><text x="20" y="54" font-size="22" font-weight="700">T</text>` + tool(42, 30, .9),
   single: W('M6 6H50V30H6Z') + Y('M6 30H40V36H6Z') + tool(40, 35, .85), rough: W('M4 4H52V14H16V40H4Z') + Y('M16 14H52V40H16Z') + K('M16 22H52M16 31H52') + tool(44, 38, .8),
@@ -28,7 +30,7 @@ for (const [k, a] of [[7, 225], [8, 270], [9, 315], [4, 180], [6, 0], [1, 135], 
 const arcI = (top, c, r) => (top ? K('M14 44C10 12 54 12 54 40', 1.8) + `<path d="M14 48L10 36H18Z"/>` : K('M14 22C10 54 54 54 54 26', 1.8) + `<path d="M14 18L10 30H18Z"/>`) + (c ? `<rect x="31" y="${top ? 36 : 22}" width="6" height="6" fill="#fff" stroke="#000"/>` : '') + (r ? (top ? K('M34 38L46 24') + '<path d="M48 21L39 27L45 32Z"/>' : K('M34 26L46 40') + '<path d="M48 43L39 37L45 32Z"/>') : '');
 Object.assign(ICO, { a7: arcI(1, 1, 1), a4: arcI(1, 0, 1), a1: arcI(1, 1, 0), a9: arcI(0, 1, 1), a6: arcI(0, 0, 1), a3: arcI(0, 1, 0),
   graf: K('M4 34H58V10H24L16 18L8 34M14 28H58M18 22H58M22 16H58', 2), lupa: `<circle cx="28" cy="18" r="13" fill="${YE}" stroke="#000" stroke-width="2.5"/>` + K('M38 28L52 40', 5) + K('M16 18H40', 1.5), tan: K('M4 10C12 40 28 38 58 14', 2) + K('M14 36L60 12', 1), arcS: K('M6 36C14 8 46 8 54 36', 2.5), linS: K('M6 34L54 10', 2.5), erase: W('M4 6H58V20H34L26 34H4Z') + tool(38, 20, .5), nakl: K('M6 34H24V12H54', 2) + K('M14 34Q24 34 24 24', 1.5) + `<rect x="21" y="9" width="6" height="6" fill="#e00"/>` });
-const ico = n => `<svg viewBox="0 0 68 62">${ICO[n] || ''}</svg>`, icoS = n => `<svg viewBox="0 0 62 44">${ICO[n] || ''}</svg>`;
+const FLI = new Set('rapid linZ linX linA cutZ cutX pZ pX eqZ eqX icpZ icpX rec recA icpR part thr cone single rough recess thread datum tcp zone cham round arc1 arc0 bar'.split(' ')), ico = n => `<svg viewBox="0 0 68 62">${FLIP && FLI.has(n) ? `<g transform="translate(0,62) scale(1,-1)">${ICO[n]}</g>` : ICO[n] || ''}</svg>`, icoS = n => `<svg viewBox="0 0 62 44">${ICO[n] || ''}</svg>`;
 /* Grafiki pomocnicze: aktywny wymiar świeci na czerwono */
 function help(type, act, o = {}) {
   const A = n => n === act, col = n => A(n) ? '#d00000' : '#000', sw = n => A(n) ? 3 : 1.2, T = (x, y, n, t) => `<text x="${x}" y="${y}" font-size="${A(n) ? 21 : 16}" font-weight="700" fill="${col(n)}" text-anchor="middle" style="paint-order:stroke;stroke:#c0c0c0;stroke-width:4px">${t || n}</text>`;
