@@ -3,6 +3,11 @@
 Symulator do nauki programowania tokarek ze sterowaniem HEIDENHAIN MANUALplus 4110 i MANUALplus 620.
 Działa bez internetu. To pomoc do nauki, a nie oprogramowanie Heidenhain.
 
+## Do pobrania (wersja 1.3.2)
+- **Android:** [`wydania/1.3.2/Trener-MANUALplus-1.3.2-Android.apk`](wydania/1.3.2/Trener-MANUALplus-1.3.2-Android.apk), Android 8 lub nowszy.
+- **Komputer (Windows, macOS, Linux):** [`wydania/1.3.2/Trener-MANUALplus-1.3.2-komputer.zip`](wydania/1.3.2/Trener-MANUALplus-1.3.2-komputer.zip). Rozpakuj i otwórz `index.html` w przeglądarce.
+- Sumy kontrolne: [`wydania/1.3.2/SHA256SUMS.txt`](wydania/1.3.2/SHA256SUMS.txt). Te same pliki są też w zakładce *Releases*.
+
 ## Uruchomienie
 - **Tablet / telefon:** ikona „Trener MANUALplus” (plik `MANUALplus4110.apk`).
 - **Komputer:** otwórz `app/index.html` w Chrome/Chromium.
