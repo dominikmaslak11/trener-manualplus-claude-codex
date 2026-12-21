@@ -55,6 +55,5 @@ Softkey „Wyłączyć” / „OFF” wyłącza wtedy komputer. Alt+F4 w symulat
   `node testy/ui_test.mjs <katalog zrzutów> 0 kl,nt,...` (dla 620 przed poleceniem `CTL=620`)
 
 ## Skąd to się wzięło
-- `PROMPT.md`: opis zadania przygotowany po powstaniu tej wersji, dla innych modeli AI (do porównania).
 - Podręcznika `aecb34.pdf` („User Training MANUALplus 4110”, HEIDENHAIN) nie ma w repozytorium, bo jest chroniony prawem autorskim.
 - HEIDENHAIN i MANUALplus to nazwy należące do ich właściciela. Projekt nie jest z nim powiązany.
