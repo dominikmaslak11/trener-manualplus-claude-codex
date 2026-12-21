@@ -1,0 +1,22 @@
+{
+  "nazwa": "A · gwint zewnętrzny · wariant do decyzji",
+  "srednica": 32,
+  "dlugosc": 70,
+  "chwyt": 20,
+  "start": 30,
+  "odcinki": [
+    {"L":1, "X":32},
+    {"L":13, "X":32},
+    {"L":0, "X":30},
+    {"L":2, "X":30},
+    {"L":0, "X":32},
+    {"L":54, "X":32}
+  ],
+  "gwint":{"M":32,"P":1,"Z":-14},
+  "pytania":[
+    "Szkic M32×1, tabela kursu M10 i P1,5. Czy obowiązuje M32×1?",
+    "Brak fazki i wybiegu na szkicu. Czy dodać proponowaną fazę 1×45° oraz rowek Ø30 od Z−14 do −16?",
+    "Czy Z0 leży na prawym czole i można przyjąć pręt Ø32×70, K0, chwyt 20 mm?"
+  ],
+  "uwagi":"Wariant szkoleniowy. Faza i rowek są propozycją, nie odczytem. STEP i DXF bez helisy."
+}

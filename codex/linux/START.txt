@@ -1,0 +1,50 @@
+TRENER 4110 i 620   •   Linux 1.2.2   •   Wyłącznie do nauki
+
+Najprostszy start na Dellu
+
+1. Skopiuj rozpakowany katalog na dysk laptopa.
+2. Otwórz Trener4110-Linux.html w Firefoksie ESR.
+3. Naciśnij F11. Wybierz 4110 → Lekcje → Trzpień gwintowany → Rozpocznij.
+   Żółta ramka wskazuje kolejny klawisz. „Pokaż mi” wykona jeden krok.
+
+Na 620 wybierz Nauka → Rowek na czole. „Tokarka ⇄” zmienia profil.
+„2D / 3D” przełącza widok. Przeciągaj myszą, aby obrócić detal.
+
+Podczas ruchu 3D ma lżejszy podgląd. Po zatrzymaniu lub puszczeniu myszy
+wraca pełna szczegółowość. Dokładność pomiaru Z pozostaje bez zmian.
+
+F9 chowa i pokazuje prawą klawiaturę. F10 uruchamia symulację.
+Spacja zatrzymuje ruch. W edytorze spacja wstawia odstęp.
+
+Instalacja z ikoną w menu
+
+W rozpakowanym katalogu otwórz terminal i wykonaj
+
+    apt-get -s install ./{deb}
+
+Jeśli próba przewiduje usuwanie pakietów, przerwij. Po pomyślnej próbie
+
+    sudo apt install ./{deb}
+
+Potem uruchom „Trener 4110 i 620” z menu. Pierwsza instalacja może wymagać
+internetu do pobrania bibliotek. Do ćwiczeń internet nie jest potrzebny.
+
+Zapis i wyłączenie komputera w wersji zainstalowanej z pakietu
+
+Poza lekcją wybierz Menu → Wyłącz. Po sprawdzeniu zapisu obu tokarek
+przycisk „Wyłącz komputer” zamknie cały system. Najpierw zapisz dokumenty
+w innych aplikacjach. „Anuluj” zachowuje zapis i pozostawia otwarty trener.
+Po powrocie „Wznów wpis” otwiera ostatni szkic bieżącego programu.
+Alt+F4 zamyka sam trener. W lekcji i w HTML „Wyłącz” to symulacja.
+
+Wersja z menu, przeglądarka i tablet mają osobne zapisy. Wybierz wersję
+przed rozpoczęciem dłuższych ćwiczeń. W przeglądarce używaj zwykłego
+okna i otwieraj plik z tego samego miejsca.
+
+Menu → Pliki przenosi programy i kopie. Ćwiczenia w detal/wyniki otwórz
+w 4110 przez Importuj plik → zadanie.json. Rozwiązanie leży osobno.
+
+Więcej informacji zawierają pliki LINUX.md oraz CWICZENIA.md.
+Otworzysz je w edytorze tekstu.
+
+Nie przenoś programu na prawdziwą tokarkę bez niezależnej weryfikacji.

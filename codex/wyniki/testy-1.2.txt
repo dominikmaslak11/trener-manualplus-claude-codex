@@ -1,0 +1,84 @@
+✓ Rozwiązanie łuku matrycy i przecięć
+✓ Styczność rolki, rozwiązanie niepełne i dwa warianty
+✓ G2 wklęsły, G3 wypukły · z X40 Z0 do X40 Z−10, R10
+  Zaliczone · maks. błąd Ø 0.015 mm
+✓ Trzpień gwintowany · pełny program, kontrola profilu i ocena
+  Zaliczone · maks. błąd Ø 0.013 mm
+✓ Matryca · pełny program, kontrola profilu i ocena
+  Zaliczone · maks. błąd Ø 0.000 mm
+✓ Rolka kształtowa · pełny program, kontrola profilu i ocena
+  G40 30.9373 G42 30.0000
+✓ G40 i G42 · średnica na fazie przy Z−3
+✓ G41, odwrotny kierunek · korekcja łuku G3
+✓ Korekcja DX, nastawa narzędzia i przesunięcie bazy
+✓ Szczęki, strefa, bieg szybki
+✓ Wiercenie i wytaczanie · profil wewnętrzny
+✓ DIN PLUS · segmenty NS/NE, G26, G810, G890, G14, G80 i G820
+✓ Stała prędkość skrawania i limit
+✓ Kształt ostrza · porównanie obwiedni z pełnym przeszukaniem
+✓ Cykl rowkowania i krok planowania
+✓ Narzędzie do rowków szersze niż wybranie
+✓ Plan i obróbka wewnętrzna po wierceniu
+✓ Pamięć ostrza uwzględnia zmianę kąta, szerokości i promienia
+✓ Tor profilu i jego fragmenty dają taki sam przekrój jak jawne punkty
+Testy zakończone · 19
+OK · C/N/T, komentarze DIN, kopia, scalenie, powtórny import, odrzucone pliki: 27
+OK · rowki osiowe, ICP, ET, Qn, faza, promień, wcięcie plan, powrót w Z
+OK · stożki i API zewnętrzne i wewnętrzne, W i X2, GV 0–6
+OK · DIN 76, DIN 509 E/F, H/K/U, resztka i właściwa strona ścianki
+OK · dosuw przy odsadzeniu, konflikt FK/T, blokada importu między tokarkami
+OK · piksele 3D po skrawaniu i obrocie, 25 odświeżeń bez nowego obliczenia, zdarzenia myszy i dotyku
+Trzpień gwintowany · od zera Zaliczone · maks. błąd Ø 0.015 mm
+Matryca · od zera Zaliczone · maks. błąd Ø 0.013 mm
+Rolka kształtowa · od zera Zaliczone · maks. błąd Ø 0.000 mm
+14 lekcji · 766 kroków
+Przebieg ciągły · 194 ruchów · Zaliczone · maks. błąd Ø 0.015 mm
+Długości lekcji 42,93,96,65,83,9
+OK Rowek na czole · T16 42 kroków
+OK Gwint stożkowy · zewnętrzny 93 kroków
+OK Gwint stożkowy · wewnętrzny 96 kroków
+OK DIN 76 i gwint M30×1,5 65 kroków
+OK API i wybieg WE 83 kroków
+OK DIN PLUS · segmenty NS i NE 9 kroków
+620 · 388 kroków · oba profile zachowane
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.438s
+
+OK
+Wałek · próba R3
+  obróbka · Zaliczone · maks. błąd Ø 0.000 mm
+  pręt · Z 0.000 · Ø za duża o 18.000 mm
+  +0,3 · Z -30.198 · Ø za duża o 0.300 mm
+Próba gwintu M20×1,5
+  obróbka · Zaliczone · maks. błąd Ø 0.000 mm
+  pręt · Z -25.500 · Ø za duża o 3.000 mm
+  +0,3 · Z -22.406 · Ø za duża o 0.300 mm
+Pakiet identyczny z testowanym w GTK
+package: pl.trener.tokarka4110
+package: pl.trener.tokarka4110.test
+package: name='pl.trener.tokarka4110' versionCode='1' versionName='1.0' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+package: name='pl.trener.tokarka4110' versionCode='3' versionName='1.2' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+CERTYFIKAT OK
+APK OK
+
+GTK w QEMU
+PROFIL 0 356 456
+PROFIL 1 Spoczynek bez nowych klatek
+PROFIL 2 Obrót, oba profile, 3D, pomiar 2D, okna po F9
+PROFIL 3 Powrót obu profili i 3D po restarcie
+PROFILE_OK
+GTK dokumenty OK · program, półwyrób, ICP, T, odczyt i zapis
+DOKUMENTY_OK
+OK 1440×900 · F9, C9, DIN, Ctrl+Enter, START, STOP, lekcja
+OK po ponownym otwarciu · program, DIN, T6, kontur, wznowienie lekcji
+GTK_TEST_OK
+
+GTK w QEMU
+0x400002 "Trener 4110": ("trener4110" "Trener4110")  1440x900+0+0  +0+0
+KLIK_620_OK
+ALTF4_KOD=0
+ZAPIS_PO_ZAMKNIECIU_OK
+
+Firefox ESR w QEMU
+0x400002 "TEST OK · 2 zadania, programy i ocena · 620 kroków 388 — Mozilla Firefox": ("Navigator" "firefox-esr")  1440x900+0+0  +0+0

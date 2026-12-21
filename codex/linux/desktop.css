@@ -1,0 +1,29 @@
+#pcBar{display:flex;align-items:center;padding:0 12px;gap:8px;height:40px;background:#14222e;border-bottom:1px solid #536370;color:#b5cbd6;font-size:14px;white-space:nowrap}
+#pcBar strong{display:flex;align-items:center;gap:6px;letter-spacing:1px;color:#fff}
+#pcBar i{width:7px;height:16px;background:#ffca50;transform:skewX(-15deg);margin-right:4px}
+#pcBar b{color:#72deeb}
+#pcBar .pcHint{margin-left:18px}
+#pcBar button{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:4px;padding:4px 10px;background:#304555;color:#eef8fc;height:30px}
+#pcBar kbd{font:600 13px var(--mono);color:#92e1ef}
+#pcBar .pcStart{margin-left:auto;background:#175243}
+#pcBar .pcStop{background:#85383c}
+#pcBar .pcStart kbd,#pcBar .pcStop kbd{color:#fff;border-right:1px solid #ffffff55;padding-right:6px}
+#pcBar button:hover{filter:brightness(1.25)}
+#pcBar button:focus-visible{outline:2px solid #ffda50}
+#panel{grid-template-columns:minmax(0,1fr) 270px}
+#panel.wide{grid-template-columns:minmax(0,1fr)}
+#panel.wide #keys{display:none}
+@media(max-width:1095px){#pcBar .pcHint{display:none}}
+@media(max-width:790px){#pcBar strong{display:none}#pcBar{gap:4px;padding:0 4px}#pcBar button{padding:4px 5px}}
+@media(max-width:600px){#pcBar button kbd{display:none}#pcBar{font-size:12px}}
+/* Ogranicz odrysowywanie panelu przy zmianach pozycji i rysunku. */
+#dro,#work,.plot,#status{contain:layout paint}
+#panel button:active,#pcBar button:hover{filter:none}
+#panel button:active{opacity:.82}
+#pcBar button:hover{box-shadow:inset 0 0 0 1px #92e1ef}
+/* W WebKitGTK bez GPU tło całego panelu było obliczane dla każdego ruchu. */
+#panel{background:#333d46}
+#panel.plus{background:#2b3846}
+#screen{border-radius:0;box-shadow:none}
+#graph.rotate{background:#172d40}
+#dro{background:#c9d4db}

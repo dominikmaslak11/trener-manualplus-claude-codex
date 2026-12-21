@@ -1,0 +1,5 @@
+# Pomiń instrukcje dla konkretnych urządzeń i zbiorcze archiwa w git archive.
+/PROMPT_CLAUDE_*.md export-ignore
+/Dla-Claude-*.zip export-ignore
+/Trener-MANUALplus-*.zip export-ignore
+/Trener4110.zip export-ignore

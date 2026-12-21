@@ -1,0 +1,117 @@
+Trener MANUALplus 4110 i 620 • Linux 1.2.1 • 20 grudnia 2026
+Kali amd64, XFCE, QEMU Core 2 Duo, 1440 × 900. Wybrane wyniki z dziennika prób.
+Pakiet rozpakowano przez dpkg-deb w gościu. Testy nie wyłączały fizycznego sprzętu.
+SHA-256  0b3f45f65860d4ebf92372579ae0bc3b0c81fe58354fd2ba21af06aacf4c55f4  trener4110_1.2.1_all.deb
+
+Prywatna magistrala D-Bus z testowym odbiornikiem oraz okno GTK z atrapą wyłączenia
+OK · prywatny D-Bus i atrapa login1 odebrały jedno PowerOff(true)
+BUS_TEST_OK
+JS 0 OK
+OK · anulowanie, lekcja bez żądania systemowego
+JS 1 OK
+KOMUNIKAT Praca zapisana. System nie potwierdził wyłączenia. Sprawdź uprawnienia sesji i komunikaty systemu.
+Test odmowy systemu
+OK · odtworzenie obu profili, materiału, ICP, T i gwintu w C1 i C2, odmowa systemu
+JS 2 OK
+OK · zgoda dopiero po zapisie i odczycie, wywołanie testowe
+GTK_POWER_OK
+POWER_TEST_OK
+
+Pozostałe próby okna GTK
+OK 1440×900 · F9, C9, DIN, Ctrl+Enter, START, STOP, lekcja
+OK po ponownym otwarciu · program, DIN, T6, kontur, wznowienie lekcji
+GTK_TEST_OK
+
+Podczas łącznej próby WebKit zgłosił opóźnienie zamknięcia procesu po zamknięciu okna.
+Komunikat pojawił się również w osobnej próbie.
+
+Pozostałe testy
+Składnia JavaScript i plik .desktop poprawne
+test_login1_parameters (__main__.LoginTest.test_login1_parameters) ... ok
+test_bad_profile (__main__.PowerTest.test_bad_profile) ... ok
+test_busy_or_wrong_page (__main__.PowerTest.test_busy_or_wrong_page) ... ok
+test_cancel_keeps_files_and_window (__main__.PowerTest.test_cancel_keeps_files_and_window) ... ok
+test_cannot_replace (__main__.PowerTest.test_cannot_replace) ... ok
+test_cannot_write_workshop (__main__.PowerTest.test_cannot_write_workshop) ... ok
+test_confirm_after_readback (__main__.PowerTest.test_confirm_after_readback) ... ok
+test_denial_keeps_work_and_window (__main__.PowerTest.test_denial_keeps_work_and_window) ... ok
+test_different_readback (__main__.PowerTest.test_different_readback) ... ok
+test_incomplete_packet (__main__.PowerTest.test_incomplete_packet) ... ok
+test_no_space_keeps_previous_file (__main__.PowerTest.test_no_space_keeps_previous_file) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.079s
+
+OK
+✓ Rozwiązanie łuku matrycy i przecięć
+✓ Styczność rolki, rozwiązanie niepełne i dwa warianty
+✓ G2 wklęsły, G3 wypukły · z X40 Z0 do X40 Z−10, R10
+  Zaliczone · maks. błąd Ø 0.015 mm
+✓ Trzpień gwintowany · pełny program, kontrola profilu i ocena
+  Zaliczone · maks. błąd Ø 0.013 mm
+✓ Matryca · pełny program, kontrola profilu i ocena
+  Zaliczone · maks. błąd Ø 0.000 mm
+✓ Rolka kształtowa · pełny program, kontrola profilu i ocena
+  G40 30.9373 G42 30.0000
+✓ G40 i G42 · średnica na fazie przy Z−3
+✓ G41, odwrotny kierunek · korekcja łuku G3
+✓ Korekcja DX, nastawa narzędzia i przesunięcie bazy
+✓ Szczęki, strefa, bieg szybki
+✓ Wiercenie i wytaczanie · profil wewnętrzny
+✓ DIN PLUS · segmenty NS/NE, G26, G810, G890, G14, G80 i G820
+✓ Stała prędkość skrawania i limit
+✓ Kształt ostrza · porównanie obwiedni z pełnym przeszukaniem
+✓ Cykl rowkowania i krok planowania
+✓ Narzędzie do rowków szersze niż wybranie
+✓ Plan i obróbka wewnętrzna po wierceniu
+✓ Pamięć ostrza uwzględnia zmianę kąta, szerokości i promienia
+✓ Tor profilu i jego fragmenty dają taki sam przekrój jak jawne punkty
+Testy zakończone · 19
+OK · C/N/T, komentarze DIN, kopia, scalenie, powtórny import, odrzucone pliki: 27
+OK · rowki osiowe, ICP, ET, Qn, faza, promień, wcięcie plan, powrót w Z
+OK · stożki i API zewnętrzne i wewnętrzne, W i X2, GV 0–6
+OK · DIN 76, DIN 509 E/F, H/K/U, resztka i właściwa strona ścianki
+OK · dosuw przy odsadzeniu, konflikt FK/T, blokada importu między tokarkami
+OK · piksele 3D po skrawaniu i obrocie, 25 odświeżeń bez nowego obliczenia, zdarzenia myszy i dotyku
+Trzpień gwintowany · od zera Zaliczone · maks. błąd Ø 0.015 mm
+Matryca · od zera Zaliczone · maks. błąd Ø 0.013 mm
+Rolka kształtowa · od zera Zaliczone · maks. błąd Ø 0.000 mm
+14 lekcji · 766 kroków
+Przebieg ciągły · 194 ruchów · Zaliczone · maks. błąd Ø 0.015 mm
+Długości lekcji 42,93,96,65,83,9
+OK Rowek na czole · T16 42 kroków
+OK Gwint stożkowy · zewnętrzny 93 kroków
+OK Gwint stożkowy · wewnętrzny 96 kroków
+OK DIN 76 i gwint M30×1,5 65 kroków
+OK API i wybieg WE 83 kroków
+OK DIN PLUS · segmenty NS i NE 9 kroków
+620 · 388 kroków · oba profile zachowane
+OK · bez GTK wyłączenie jest tylko ćwiczeniem
+Trzpień gwintowany · od zera Zaliczone · maks. błąd Ø 0.015 mm
+Matryca · od zera Zaliczone · maks. błąd Ø 0.013 mm
+Rolka kształtowa · od zera Zaliczone · maks. błąd Ø 0.000 mm
+14 lekcji · 766 kroków
+Przebieg ciągły · 194 ruchów · Zaliczone · maks. błąd Ø 0.015 mm
+Długości lekcji 42,93,96,65,83,9
+OK Rowek na czole · T16 42 kroków
+OK Gwint stożkowy · zewnętrzny 93 kroków
+OK Gwint stożkowy · wewnętrzny 96 kroków
+OK DIN 76 i gwint M30×1,5 65 kroków
+OK API i wybieg WE 83 kroków
+OK DIN PLUS · segmenty NS i NE 9 kroków
+620 · 388 kroków · oba profile zachowane
+OK · GTK z atrapą, 20 lekcji bez wyłączenia, po lekcjach F1 wysyła jeden zapis
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.378s
+
+OK
+Wałek · próba R3
+  obróbka · Zaliczone · maks. błąd Ø 0.000 mm
+  pręt · Z 0.000 · Ø za duża o 18.000 mm
+  +0,3 · Z -30.198 · Ø za duża o 0.300 mm
+Próba gwintu M20×1,5
+  obróbka · Zaliczone · maks. błąd Ø 0.000 mm
+  pręt · Z -25.500 · Ø za duża o 3.000 mm
+  +0,3 · Z -22.406 · Ø za duża o 0.300 mm
+Pakiet identyczny z testowanym w GTK

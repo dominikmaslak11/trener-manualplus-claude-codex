@@ -1,0 +1,24 @@
+✓ Rozwiązanie łuku matrycy i przecięć
+✓ Styczność rolki, rozwiązanie niepełne i dwa warianty
+✓ G2 wklęsły, G3 wypukły · z X40 Z0 do X40 Z−10, R10
+  Zaliczone · maks. błąd Ø 0.015 mm
+✓ Trzpień gwintowany · pełny program, kontrola profilu i ocena
+  Zaliczone · maks. błąd Ø 0.013 mm
+✓ Matryca · pełny program, kontrola profilu i ocena
+  Zaliczone · maks. błąd Ø 0.000 mm
+✓ Rolka kształtowa · pełny program, kontrola profilu i ocena
+  G40 30.9373 G42 30.0000
+✓ G40 i G42 · średnica na fazie przy Z−3
+✓ G41, odwrotny kierunek · korekcja łuku G3
+✓ Korekcja DX, nastawa narzędzia i przesunięcie bazy
+✓ Szczęki, strefa, bieg szybki
+✓ Wiercenie i wytaczanie · profil wewnętrzny
+✓ DIN PLUS · segmenty NS/NE, G26, G810, G890, G14, G80 i G820
+✓ Stała prędkość skrawania i limit
+✓ Kształt ostrza · porównanie obwiedni z pełnym przeszukaniem
+✓ Cykl rowkowania i krok planowania
+✓ Narzędzie do rowków szersze niż wybranie
+✓ Plan i obróbka wewnętrzna po wierceniu
+✓ Pamięć ostrza uwzględnia zmianę kąta, szerokości i promienia
+✓ Tor profilu i jego fragmenty dają taki sam przekrój jak jawne punkty
+Testy zakończone · 19

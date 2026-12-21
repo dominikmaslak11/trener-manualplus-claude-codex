@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#20272d">
+<title>Trener tokarki · MANUALplus 4110 / 620</title>
+<link rel="stylesheet" href="panel.css">
+<body>
+<main id="panel">
+<section id="left">
+<div id="screen">
+<header id="tabs"></header>
+<div id="dro"></div>
+<div id="work"></div>
+<div id="status"></div>
+</div>
+<nav id="soft"></nav>
+<aside id="coach"></aside>
+</section>
+<section id="keys">
+<div class="brand"><i></i><strong>MANUAL<span>plus</span></strong><b>4110</b><small>TRENER</small></div>
+<div id="pad"></div>
+<div class="division">STEROWANIE MASZYNY</div>
+<div id="jog"></div>
+<div id="override"><label for="slider">Posuw</label><input id="slider" type="range" min="0" max="150" step="5"><output id="percent"></output></div>
+<div id="machine"></div>
+</section>
+</main>
+<dialog id="selector" aria-labelledby="selectTitle">
+<header><small>TRENER   /   MANUALplus</small><h2 id="selectTitle">Wybierz tokarkę</h2></header>
+<div><button data-lathe="4110"><strong>4110</strong><span>Nauczenie · ICP</span><small>Dotychczasowe programy</small></button>
+<button data-lathe="620"><strong>620</strong><span>Nauczyc · DIN PLUS</span><small>Rowki czołowe i gwinty stożkowe</small></button></div>
+<p>Każda tokarka ma osobne programy, narzędzia i postępy. Zmiana kończy symulację i zamyka niezapisany formularz. Wybierz bieżącą tokarkę, żeby wrócić.</p>
+</dialog>
+<dialog id="files" aria-labelledby="fileTitle">
+<header><strong id="fileTitle">Pliki · programy i zadania</strong><button data-action="close">Zamknij</button></header>
+<div class="choices">
+<button data-action="read" class="primary">Importuj plik…</button>
+<button data-action="program" id="fileExport">Eksport programu</button>
+<button data-action="backup">Kopia wszystkich danych</button>
+</div>
+<input type="file" id="fileInput" accept=".json,application/json" hidden>
+<p id="fileStatus" role="status"></p><div id="changes"></div>
+<div class="choices"><button data-action="apply" id="fileApply" class="primary" hidden>Zastosuj zmiany</button>
+<button data-action="restore" id="fileRestore" hidden>Przywróć całą kopię…</button></div>
+</dialog>
+<script src="geometry.js"></script><script src="plus.js"></script><script src="machine.js"></script><script src="examples.js"></script>
+<script src="din.js"></script><script src="grading.js"></script><script src="solid.js"></script><script src="drawing.js"></script><script src="training.js"></script><script src="exchange.js"></script><script src="panel.js"></script><script src="files.js"></script><script src="profiles.js"></script>
+</body></html>

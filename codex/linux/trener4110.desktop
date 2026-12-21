@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Trener 4110 i 620
+Comment=Ćwiczenia z obsługi tokarek MANUALplus 4110 oraz 620
+Exec=trener4110
+Icon=trener4110
+Categories=Education;Engineering;
+Keywords=CNC;Tokarka;Toczenie;MANUALplus;ICP;DIN;
+Terminal=false
+StartupNotify=true

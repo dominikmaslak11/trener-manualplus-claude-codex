@@ -1,0 +1,23 @@
+START 1097x686
+ZAPIS OK po restarcie · program, kontur, T6, lekcje
+KURS [0,16,[],""]
+KURS [1,30,[],""]
+KURS [2,17,[],""]
+KURS [3,38,[],""]
+KURS [4,20,[],""]
+KURS [5,167,[],"Zaliczone · maks. błąd Ø 0.015 mm"]
+KURS [6,161,[],"Zaliczone · maks. błąd Ø 0.013 mm"]
+KURS [7,149,[],"Zaliczone · maks. błąd Ø 0.000 mm"]
+KURS [8,13,[],""]
+KURS [9,25,[],""]
+KURS [10,37,[],""]
+KURS [11,9,[],""]
+KURS [12,33,[],""]
+KURS [13,51,[],""]
+UKŁAD []
+SAMODZIELNIE OK Trzpień gwintowany · od zera
+SAMODZIELNIE OK Matryca · od zera
+SAMODZIELNIE OK Rolka kształtowa · od zera
+PRZEBIEG [true,null,194,"Koniec programu. Dotknij przekroju, aby zmierzyć średnicę.","Zaliczone · maks. błąd Ø 0.015 mm"]
+KLAWIATURA OK
+KONIEC 766

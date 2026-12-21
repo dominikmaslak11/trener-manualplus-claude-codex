@@ -1,0 +1,8 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="pl.trener.tokarka4110" android:versionCode="3" android:versionName="1.2">
+ <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
+ <application android:allowBackup="false" android:usesCleartextTraffic="false" android:label="Trener 4110" android:icon="@drawable/icon" android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen">
+  <activity android:name="pl.trener.tokarka4110.Main" android:configChanges="orientation|screenSize|keyboardHidden" android:windowSoftInputMode="adjustNothing" android:screenOrientation="sensorLandscape" android:exported="true">
+   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+  </activity>
+ </application>
+</manifest>

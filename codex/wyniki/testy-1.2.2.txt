@@ -1,0 +1,169 @@
+Trener MANUALplus 4110 i 620 • Linux 1.2.2 • 20 grudnia 2026
+QEMU TCG, Core 2 Duo, Kali amd64, XFCE, 2560 MiB RAM, 1440 × 900.
+Pomiary z maszyny wirtualnej. Różnice obciążenia i emulacja wpływają na czasy.
+BENCH mierzy wykonywanie kodu w WebKitGTK. MOTION obserwuje kolejne położenia
+w requestAnimationFrame podczas przejazdu, z wyłączeniem przerwy na STOP.
+Nie są to pomiary na Dellu ani gwarantowane czasy reakcji monitora.
+
+SHA-256  6fb370f7f73468aeef4c0fb8c6cbefcc79b756bba38014b24bfd66c40077795b  trener4110_1.2.2_all.deb
+
+Wersja 1.2.1
+BENCH start_ms=13298.44
+BENCH tryby n=4 avg_ms=146.25 max_ms=173.00
+BENCH cyfra n=12 avg_ms=87.08 max_ms=96.00
+BENCH ten_sam_canvas=false
+BENCH plan_walca n=1 avg_ms=2361.00 max_ms=2361.00
+BENCH skrawanie n=10 avg_ms=105.50 max_ms=131.00
+BENCH ruch_2D n=8 avg_ms=202.50 max_ms=225.00
+BENCH ruch_ten_sam_canvas=false
+BENCH ruch_3D n=4 avg_ms=468.00 max_ms=486.00
+BENCH bez_zmian_3D n=8 avg_ms=42.38 max_ms=51.00
+BENCH gwint_3D n=2 avg_ms=569.50 max_ms=589.00
+BENCH OK średnica 52.4
+PERF_TEST_OK
+MOTION 2D stop_handler_ms=102
+MOTION 2D pozycji=12 czas_ms=90454 max_odstep_ms=9552 X=54
+MOTION 3D stop_handler_ms=53
+MOTION FAIL
+Limit 180 sekund minął w części 3D starszej wersji. Brak czasu końcowego dla 3D.
+
+Wersja 1.2.2
+BENCH start_ms=10451.08
+BENCH tryby n=4 avg_ms=87.50 max_ms=127.00
+BENCH cyfra n=12 avg_ms=0.33 max_ms=2.00
+BENCH ten_sam_canvas=true
+BENCH plan_walca n=1 avg_ms=997.00 max_ms=997.00
+BENCH skrawanie n=10 avg_ms=9.90 max_ms=12.00
+BENCH ruch_2D n=8 avg_ms=72.00 max_ms=76.00
+BENCH ruch_ten_sam_canvas=true
+BENCH ruch_3D n=4 avg_ms=126.25 max_ms=132.00
+BENCH bez_zmian_3D n=8 avg_ms=2.25 max_ms=5.00
+BENCH gwint_3D n=2 avg_ms=442.00 max_ms=456.00
+BENCH OK średnica 52.4
+PERF_TEST_OK
+MOTION 2D stop_handler_ms=110
+MOTION wznowienie true -19.200000000000003
+MOTION 2D pozycji=13 czas_ms=4657 max_odstep_ms=673 X=54
+MOTION 3D stop_handler_ms=221
+MOTION wznowienie true -19.200000000000003
+MOTION 3D pozycji=13 czas_ms=5067 max_odstep_ms=613 X=54
+MOTION OK
+MOTION_TEST_OK
+
+Okno GTK, pamięć, obrót i testowa usługa zasilania
+OK 1440×900 · F9, C9, DIN, Ctrl+Enter, START, STOP, lekcja
+OK po ponownym otwarciu · program, DIN, T6, kontur, wznowienie lekcji
+GTK_TEST_OK
+PROFIL 0 356 456
+PROFIL 1 Spoczynek bez nowych klatek
+PROFIL 2 Obrót, oba profile, 3D, pomiar 2D, okna po F9
+PROFIL 3 Powrót obu profili i 3D po restarcie
+PROFILES_TEST_OK
+OK · prywatny D-Bus i atrapa login1 odebrały jedno PowerOff(true)
+POWER_BUS_TEST_OK
+JS 0 OK
+OK · anulowanie, lekcja bez żądania systemowego
+JS 1 OK
+OK · odtworzenie obu profili, materiału, ICP, T i gwintu w C1 i C2, odmowa systemu
+JS 2 OK
+OK · zgoda dopiero po zapisie i odczycie, wywołanie testowe
+GTK_POWER_OK
+POWER_TEST_OK
+KONIEC_OBSERWACJI
+
+Porównanie obrazu 3D po zatrzymaniu w rozdzielczości 550 × 320
+rowek widoczne piksele 60796 różnice sylwetki 0 różnice G > 10 0
+gwint widoczne piksele 60540 różnice sylwetki 0 różnice G > 10 0
+
+Pozostałe testy
+Składnia JavaScript i plik .desktop poprawne
+test_login1_parameters (__main__.LoginTest.test_login1_parameters) ... ok
+test_bad_profile (__main__.PowerTest.test_bad_profile) ... ok
+test_busy_or_wrong_page (__main__.PowerTest.test_busy_or_wrong_page) ... ok
+test_cancel_keeps_files_and_window (__main__.PowerTest.test_cancel_keeps_files_and_window) ... ok
+test_cannot_replace (__main__.PowerTest.test_cannot_replace) ... ok
+test_cannot_write_workshop (__main__.PowerTest.test_cannot_write_workshop) ... ok
+test_confirm_after_readback (__main__.PowerTest.test_confirm_after_readback) ... ok
+test_denial_keeps_work_and_window (__main__.PowerTest.test_denial_keeps_work_and_window) ... ok
+test_different_readback (__main__.PowerTest.test_different_readback) ... ok
+test_incomplete_packet (__main__.PowerTest.test_incomplete_packet) ... ok
+test_no_space_keeps_previous_file (__main__.PowerTest.test_no_space_keeps_previous_file) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.067s
+
+OK
+✓ Rozwiązanie łuku matrycy i przecięć
+✓ Styczność rolki, rozwiązanie niepełne i dwa warianty
+✓ G2 wklęsły, G3 wypukły · z X40 Z0 do X40 Z−10, R10
+  Zaliczone · maks. błąd Ø 0.015 mm
+✓ Trzpień gwintowany · pełny program, kontrola profilu i ocena
+  Zaliczone · maks. błąd Ø 0.013 mm
+✓ Matryca · pełny program, kontrola profilu i ocena
+  Zaliczone · maks. błąd Ø 0.000 mm
+✓ Rolka kształtowa · pełny program, kontrola profilu i ocena
+  G40 30.9373 G42 30.0000
+✓ G40 i G42 · średnica na fazie przy Z−3
+✓ G41, odwrotny kierunek · korekcja łuku G3
+✓ Korekcja DX, nastawa narzędzia i przesunięcie bazy
+✓ Szczęki, strefa, bieg szybki
+✓ Wiercenie i wytaczanie · profil wewnętrzny
+✓ DIN PLUS · segmenty NS/NE, G26, G810, G890, G14, G80 i G820
+✓ Stała prędkość skrawania i limit
+✓ Kształt ostrza · porównanie obwiedni z pełnym przeszukaniem
+✓ Cykl rowkowania i krok planowania
+✓ Narzędzie do rowków szersze niż wybranie
+✓ Plan i obróbka wewnętrzna po wierceniu
+✓ Pamięć ostrza uwzględnia zmianę kąta, szerokości i promienia
+✓ Tor profilu i jego fragmenty dają taki sam przekrój jak jawne punkty
+Testy zakończone · 19
+OK · obwiednia na stopniach, pełne przeszukanie w 128 punktach
+OK · 144 prostych przejazdów, identyczne wszystkie próbki promienia i otworu
+OK · C/N/T, komentarze DIN, kopia, scalenie, powtórny import, odrzucone pliki: 27
+OK · rowki osiowe, ICP, ET, Qn, faza, promień, wcięcie plan, powrót w Z
+OK · stożki i API zewnętrzne i wewnętrzne, W i X2, GV 0–6
+OK · DIN 76, DIN 509 E/F, H/K/U, resztka i właściwa strona ścianki
+OK · dosuw przy odsadzeniu, konflikt FK/T, blokada importu między tokarkami
+OK · piksele 3D po skrawaniu i obrocie, 25 odświeżeń bez nowego obliczenia, zdarzenia myszy i dotyku
+Trzpień gwintowany · od zera Zaliczone · maks. błąd Ø 0.015 mm
+Matryca · od zera Zaliczone · maks. błąd Ø 0.013 mm
+Rolka kształtowa · od zera Zaliczone · maks. błąd Ø 0.000 mm
+14 lekcji · 766 kroków
+Przebieg ciągły · 194 ruchów · Zaliczone · maks. błąd Ø 0.015 mm
+Długości lekcji 42,93,96,65,83,9
+OK Rowek na czole · T16 42 kroków
+OK Gwint stożkowy · zewnętrzny 93 kroków
+OK Gwint stożkowy · wewnętrzny 96 kroków
+OK DIN 76 i gwint M30×1,5 65 kroków
+OK API i wybieg WE 83 kroków
+OK DIN PLUS · segmenty NS i NE 9 kroków
+620 · 388 kroków · oba profile zachowane
+OK · bez GTK wyłączenie jest tylko ćwiczeniem
+Trzpień gwintowany · od zera Zaliczone · maks. błąd Ø 0.015 mm
+Matryca · od zera Zaliczone · maks. błąd Ø 0.013 mm
+Rolka kształtowa · od zera Zaliczone · maks. błąd Ø 0.000 mm
+14 lekcji · 766 kroków
+Przebieg ciągły · 194 ruchów · Zaliczone · maks. błąd Ø 0.015 mm
+Długości lekcji 42,93,96,65,83,9
+OK Rowek na czole · T16 42 kroków
+OK Gwint stożkowy · zewnętrzny 93 kroków
+OK Gwint stożkowy · wewnętrzny 96 kroków
+OK DIN 76 i gwint M30×1,5 65 kroków
+OK API i wybieg WE 83 kroków
+OK DIN PLUS · segmenty NS i NE 9 kroków
+620 · 388 kroków · oba profile zachowane
+OK · GTK z atrapą, 20 lekcji bez wyłączenia, po lekcjach F1 wysyła jeden zapis
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.486s
+
+OK
+Wałek · próba R3
+  obróbka · Zaliczone · maks. błąd Ø 0.000 mm
+  pręt · Z 0.000 · Ø za duża o 18.000 mm
+  +0,3 · Z -30.198 · Ø za duża o 0.300 mm
+Próba gwintu M20×1,5
+  obróbka · Zaliczone · maks. błąd Ø 0.000 mm
+  pręt · Z -25.500 · Ø za duża o 3.000 mm
+  +0,3 · Z -22.406 · Ø za duża o 0.300 mm
+Pakiet identyczny z testowanym w GTK

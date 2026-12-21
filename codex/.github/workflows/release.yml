@@ -1,0 +1,46 @@
+name: Wydanie trenera 1.2.2
+
+on:
+  push:
+    tags: ['v1.2.2']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: release-v1.2.2
+
+jobs:
+  publish:
+    if: github.repository == 'dominikmaslak11/trener-manualplus-4110-codex'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: refs/tags/v1.2.2
+          persist-credentials: false
+      - name: Sprawdź pliki wydania
+        run: |
+          sha256sum --strict --check release/v1.2.2/SHA256SUMS.txt
+          unzip -tq Trener4110.apk
+          unzip -tq Trener4110-Linux.zip
+          test "$(dpkg-deb -f trener4110_1.2.2_all.deb Version)" = 1.2.2
+          unzip -p Trener4110-Linux.zip Trener4110-Linux/trener4110_1.2.2_all.deb | cmp - trener4110_1.2.2_all.deb
+          unzip -p Trener4110-Linux.zip Trener4110-Linux/Trener4110-Linux.html | cmp - Trener4110-Linux.html
+      - name: Opublikuj i sprawdź pobieranie
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view v1.2.2 --repo "$GITHUB_REPOSITORY" >/dev/null; then
+            gh release create v1.2.2 --repo "$GITHUB_REPOSITORY" --verify-tag \
+              --title "Trener MANUALplus 4110 i 620 · Linux 1.2.2 i Android 1.2" \
+              --notes-file release/v1.2.2/notes.md \
+              Trener4110.apk trener4110_1.2.2_all.deb Trener4110-Linux.zip Trener4110-Linux.html \
+              release/v1.2.2/SHA256SUMS.txt
+          fi
+          test "$(gh release view v1.2.2 --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" = false
+          gh release download v1.2.2 --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/pobrane"
+          cmp release/v1.2.2/SHA256SUMS.txt "$RUNNER_TEMP/pobrane/SHA256SUMS.txt"
+          cd "$RUNNER_TEMP/pobrane"
+          sha256sum --strict --check SHA256SUMS.txt
