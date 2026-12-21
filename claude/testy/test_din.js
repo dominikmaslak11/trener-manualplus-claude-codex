@@ -1,0 +1,11 @@
+module.exports=(ok,db)=>{ global.DIN=require('../app/din.js'); const tcp={x:200,z:100}, progs=DATA.programs();
+ const run=(t)=>{ const r=DIN.compile(t,db,tcp); let st=null,bad=0; let pos={t:0,...tcp}; for(const o of r.ops){ if(o.op==='blank') st=new C.Stock(o.p); if(o.op==='moves'){ if(o.T) bad=Math.max(bad,C.exec(st,db.tools[o.T],[pos,...o.moves])); const q=o.moves[o.moves.length-1]; pos={t:0,x:q.x,z:q.z}; } } return {...r,st,bad}; };
+ for(const n of [901,902,903]){ const t=DIN.fromCycles(progs[n],db); if(process.argv[2]&&n===901) console.log(t); const r=run(t); ok(!r.errs.length,'DIN z cykli '+n+' '+JSON.stringify(r.errs)); ok(r.bad<.05,'  kolizja '+r.bad); }
+ const p620=`NAGŁOWEK PROGRAMU\n#MATERIAŁ Stal\nPOŁWYROB\nN1 G20 X60 Z90 K1\nCZESC GOTOWA\nN2 G0 X0 Z0\nN3 G1 X30 BR-2\nN4 G1 Z-25 BR3\nN5 G1 X50 BR-1\nN6 G1 Z-50\nN7 G1 X60\nOBROBKA\nN8 G14 Q0\nN9 G26 S2500\nN10 T1 G95 F0.35 G96 S200 M3\nN11 G0 X62 Z3\nN12 G820 NS3 NE3 P2 K0.1\nN13 G0 X62 Z3\nN14 G810 NS4 NE7 P3 I0.5 K0.1\nN15 G14 Q0\nN16 T6 G95 F0.15 G96 S220 M3\nN17 G0 X62 Z2\nN18 G890 NS3 NE7\nN19 G14 Q0\nN20 M30\nKONIEC`;
+ const r=run(p620); ok(!r.errs.length&&r.bad<.05,'620 DIN PLUS '+JSON.stringify(r.errs)+JSON.stringify(r.warn)+' kol '+r.bad); ok(Math.abs(r.st.diaAt(-10)-30)<.02&&Math.abs(r.st.diaAt(-40)-50)<.02&&r.st.diaAt(.5)===0&&r.st.diaAt(.08)===0,'  wymiary '+[r.st.diaAt(-10),r.st.diaAt(-40),r.st.diaAt(.5)]);
+ const man=`G20 X40 Z60 K0\nN1 T6 G95 F0.2 G96 S200 M3\nN2 G0 X0 Z2\nN3 G42\nN4 G1 Z0\nN5 G1 X20 BR-2\nN6 G1 Z-15\nN7 G2 X30 Z-20 R5\nN8 G1 X42\nN9 G40\nN10 G14 Q0`;
+ const m=run(man); ok(!m.errs.length,'G42 '+JSON.stringify(m.errs)+JSON.stringify(m.warn)); const x=m.st.diaAt(-1.025); ok(Math.abs(x-18.05)<.03,'  fazka z kompensacją Ø przy Z-1.025 = '+x.toFixed(3)+' (18.05)');
+ const m2=run(man.replace('N3 G42\n','').replace('N9 G40\n','')); ok(m2.st.diaAt(-1.025)>18.2,'  bez kompensacji '+m2.st.diaAt(-1.025).toFixed(3));
+ ok(run('G20 X40 Z60\nT99\nG1 X5').errs.length>0,'błędy wykrywane');
+ const b=run('G20 X50 Z60 K0\nN1 T4 G95 F0.15 G97 S1200 M3\nN2 G0 X0 Z2\nN3 G74 Z-30 P10\nN4 G14 Q0\nN5 T5 G95 F0.1 G96 S120 M3\nN6 G0 X15 Z2\nN7 G810 P1\nG0 X24 Z0\nG1 Z-20\nG1 X16\nG80\nN8 G14 Q2'); ok(!b.errs.length&&Math.abs(2*b.st.ri[Math.floor((-10+60)/.05)]-24)<.02&&b.bad<.05,'wytaczanie '+JSON.stringify(b.errs)+' kol '+b.bad+' Ø '+2*b.st.ri[1000]);
+};
